@@ -5,7 +5,7 @@ export default function GetinTouch() {
   return (
     <section className="w-full bg-[#fbf9f4] py-20 relative z-10 overflow-hidden">
       {/* Centered Rounded Banner Box */}
-      <div className="w-11/12 xl:w-10/12 mx-auto bg-[#fffbf6] rounded-[2rem] md:rounded-[2.5rem] border border-orange-100/50 shadow-xl overflow-hidden">
+      <div className="w-11/12 xl:w-10/12 mx-auto max-w-[1500px] bg-[#fffbf6] rounded-[2rem] md:rounded-[2.5rem] border border-orange-100/50 shadow-xl overflow-hidden">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 p-8 sm:p-10 md:p-12 lg:p-14">
           
           {/* Left Column: Heading and Details */}

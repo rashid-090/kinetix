@@ -47,11 +47,11 @@ export default function Amenities() {
 
   return (
     <section className="w-full bg-[#fbf9f4] pb-16">
-      <div className="w-11/12 xl:w-10/12 mx-auto">
+      <div className="w-11/12 xl:w-10/12 mx-auto max-w-[1500px]">
         
         {/* Section Header */}
         <div className="flex flex-col items-center justify-center mb-8 select-none">
-          <span className="text-3xl sm:text-4xl md:text-[2.6rem] font-bold leading-[1.1] text-slate-900 tracking-tight select-none">
+          <span className="text-3xl sm:text-4xl md:text-[2.6rem] font-medium leading-[1.1] text-slate-900 tracking-tight select-none">
             World-Class <span className="text-gold">Amenities</span>
           </span>
         </div>

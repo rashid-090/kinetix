@@ -19,13 +19,31 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
-    // Add submission logic here (API call etc.)
+    const { name, district, phone, board, className } = formData;
+    const message = `Hello Kinetix, I would like to apply for the Scholarship. Here are my details:\n\n` +
+      `*Name:* ${name}\n` +
+      `*District:* ${district}\n` +
+      `*Mobile Number:* +91 ${phone}\n` +
+      `*Board:* ${board}\n` +
+      `*Class:* ${className}`;
+    
+    const whatsappUrl = `https://wa.me/916235100377?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+
+    setTimeout(() => {
+      setFormData({
+        name: '',
+        district: '',
+        phone: '',
+        board: '',
+        className: ''
+      });
+    }, 5000);
   };
 
   return (
     <section id="contact-form" className="w-full bg-[#fbf9f4] py-16 md:py-24">
-      <div className="w-11/12 xl:w-10/12 mx-auto">
+      <div className="w-11/12 xl:w-10/12 mx-auto max-w-[1500px]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Left Column: Campus Details Card */}
@@ -38,13 +56,13 @@ export default function Contact() {
               className="bg-[#f2f2f2] rounded-[2rem] md:rounded-[2.5rem] p-8 sm:p-10 md:p-12 border border-orange-100/50 flex flex-col justify-center h-full"
             >
               {/* Title Section */}
-              <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-none select-none flex flex-col">
-                <span className="text-gold">Visit</span>
-                <span className="text-slate-800 mt-1">Kinetix Campus</span>
+              <h2 className="text-4xl sm:text-5xl font-medium tracking-tight leading-none select-none flex flex-col">
+                <span className="text-gold">Scholarship </span>
+                <span className="text-slate-800 mt-1">Benefits</span>
               </h2>
 
               {/* Campus Feature Bullet Items */}
-              <div className="mt-8 flex flex-col gap-8">
+              <div className="mt-8 flex flex-col gap-5">
                 {/* Bullet 1 */}
                 <div className="flex items-start gap-4">
                   <div className="mt-1 flex-shrink-0">
@@ -53,12 +71,12 @@ export default function Contact() {
                     </svg>
                   </div>
                   <div>
-                    <h4 className="text-slate-800 text-base sm:text-lg font-bold leading-snug">
-                      Explore Our State-of-the-Art Facilities
+                    <h4 className="text-slate-800 text-base sm:text-lg font-medium leading-snug">
+               Up to 100% Scholarship based on merit
                     </h4>
-                    <p className="text-slate-500 text-sm font-light mt-1.5 leading-relaxed">
+                    {/* <p className="text-slate-500 text-sm font-light mt-1.5 leading-relaxed">
                       Take a tour of our center and immerse yourself in our modern, interactive learning environment.
-                    </p>
+                    </p> */}
                   </div>
                 </div>
 
@@ -70,12 +88,11 @@ export default function Contact() {
                     </svg>
                   </div>
                   <div>
-                    <h4 className="text-slate-800 text-base sm:text-lg font-bold leading-snug">
-                      Receive Free 1-on-1 Educational Counseling
+                    <h4 className="text-slate-800 text-base sm:text-lg font-medium leading-snug">
+                      Learn from expert NEET faculty who have
+mentored top rankers
                     </h4>
-                    <p className="text-slate-500 text-sm font-light mt-1.5 leading-relaxed">
-                      Get personalized advice to choose the courses and learning paths that best fit your needs.
-                    </p>
+                    
                   </div>
                 </div>
 
@@ -87,12 +104,11 @@ export default function Contact() {
                     </svg>
                   </div>
                   <div>
-                    <h4 className="text-slate-800 text-base sm:text-lg font-bold leading-snug">
-                      Exclusive Offers Just for You
+                    <h4 className="text-slate-800 text-base sm:text-lg font-medium leading-snug">
+                    Premium AC residential campus with
+world-class facilities
                     </h4>
-                    <p className="text-slate-500 text-sm font-light mt-1.5 leading-relaxed">
-                      Visit us to benefit from special discounts and access unique learning opportunities.
-                    </p>
+                  
                   </div>
                 </div>
               </div>
@@ -110,7 +126,7 @@ export default function Contact() {
             >
               {/* Form Title */}
               <h3 className="text-2xl sm:text-3xl font-bold text-slate-800 mb-8 select-none">
-                Request a call back
+                Apply For Scholarship
               </h3>
 
               {/* Form Input fields */}
@@ -118,7 +134,7 @@ export default function Contact() {
                 {/* Name */}
                 <div className="flex flex-col items-start w-full">
                   <label className="text-xs font-bold text-slate-500 tracking-wider mb-2 uppercase">
-                    Name <span className="text-[#ff5500]">*</span>
+                    Name <span className="text-gold">*</span>
                   </label>
                   <input
                     type="text"
@@ -134,7 +150,7 @@ export default function Contact() {
                 {/* District */}
                 <div className="flex flex-col items-start w-full relative">
                   <label className="text-xs font-bold text-slate-500 tracking-wider mb-2 uppercase">
-                    District <span className="text-[#ff5500]">*</span>
+                    District <span className="text-gold">*</span>
                   </label>
                   <select
                     name="district"
@@ -164,7 +180,7 @@ export default function Contact() {
                 {/* Mobile Number */}
                 <div className="flex flex-col items-start w-full">
                   <label className="text-xs font-bold text-slate-500 tracking-wider mb-2 uppercase">
-                    Mobile Number <span className="text-[#ff5500]">*</span>
+                    Mobile Number <span className="text-gold">*</span>
                   </label>
                   <div className="flex items-center w-full border border-slate-200 rounded-xl px-4 py-3 text-slate-700 focus-within:ring-2 focus-within:ring-gold/30 focus-within:border-gold transition-all">
                     {/* Indian Flag indicator +91 */}
@@ -191,7 +207,7 @@ export default function Contact() {
                 {/* Board select dropdown */}
                 <div className="flex flex-col items-start w-full relative">
                   <label className="text-xs font-bold text-slate-500 tracking-wider mb-2 uppercase">
-                    Board <span className="text-[#ff5500]">*</span>
+                    Board <span className="text-gold">*</span>
                   </label>
                   <select
                     name="board"
@@ -216,7 +232,7 @@ export default function Contact() {
                 {/* Class select dropdown */}
                 <div className="flex flex-col items-start w-full relative">
                   <label className="text-xs font-bold text-slate-500 tracking-wider mb-2 uppercase">
-                    Class <span className="text-[#ff5500]">*</span>
+                    Class <span className="text-gold">*</span>
                   </label>
                   <select
                     name="className"
@@ -240,7 +256,7 @@ export default function Contact() {
                 {/* Submit button */}
                 <button
                   type="submit"
-                  className="w-full bg-[#ff5500] hover:bg-[#e64a19] text-white font-bold tracking-widest text-sm py-4 rounded-xl uppercase transition-all shadow-lg shadow-orange-500/10 active:scale-[0.99] mt-3"
+                  className="w-full bg-gold hover:bg-[#e64a19] text-white font-bold tracking-widest text-sm py-4 rounded-xl uppercase transition-all shadow-lg shadow-orange-500/10 active:scale-[0.99] mt-3"
                 >
                   Submit
                 </button>

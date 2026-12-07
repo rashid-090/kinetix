@@ -31,7 +31,7 @@ export default function Upcomingevents() {
             
             {/* Main Heading */}
             <h3 className="text-2xl sm:text-[2rem] leading-[1.05] tracking-tight text-slate-900 uppercase">
-              KITE Exam<span className="text-gold"> 2026</span>
+              SAF FUTURE DOCTORS <span className="text-gold"> Scholarship</span>
             </h3>
             
             {/* Description */}

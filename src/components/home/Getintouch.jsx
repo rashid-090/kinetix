@@ -35,7 +35,7 @@ export default function Getintouch() {
 
               {/* Call-to-action Button */}
               <a
-                href="#enroll"
+                href="/scholarship#contact-form"
                 className="inline-flex items-center justify-center bg-gradient-to-r from-[#ff4d42] to-[#dc3228] text-white font-bold text-xs sm:text-sm tracking-widest uppercase px-8 py-3.5 rounded-full mt-8 transition-all duration-300 shadow-[0_20px_45px_rgba(220,50,40,0.4)] hover:shadow-[0_25px_55px_rgba(220,50,40,0.55)] hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
               >
                 ENROLL NOW

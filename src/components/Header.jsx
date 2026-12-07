@@ -1,10 +1,17 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import Logo from '../assets/kinetix-logo-white.png';
+import Logo from '../assets/logo1.webp';
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+
+   const hideMenuRoutes = [
+    "/scholarship",
+  ];
+
+
+  const hideMenu = hideMenuRoutes.includes(location.pathname);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,10 +27,9 @@ export default function Header() {
   }, [location]);
 
   const mainNavLinks = [
-    { label: 'ABOUT', to: '#' },
-    { label: 'LIFE AT KINETIX', to: '#' },
-    { label: 'CAMPUS', to: '#' },
-    { label: 'FOR CORPORATES', to: '#' }
+    { label: 'HOME', to: '/' },
+    { label: 'SCHOLARSHIP', to: '/scholarship' },
+
   ];
 
   const topNavLinks = [
@@ -42,11 +48,13 @@ export default function Header() {
       }`}
     >
       {/* Top Thin Bar */}
+       {!hideMenu && (
       <div 
         className={`hidden lg:flex  justify-end items-center gap-3 text-sm text-white/80  px-6 lg:px-12 border-b border-white/10 max-w-[1500px] mx-auto transition-all duration-300 ${
           isScrolled ? 'h-0 opacity-0 overflow-hidden pb-0 border-b-0 ' : 'opacity-100 pb-2.5'
         }`}
       >
+         
         {topNavLinks.map((link, idx) => (
           <div key={link.label} className="flex items-center gap-3">
             <Link 
@@ -63,6 +71,7 @@ export default function Header() {
           </div>
         ))}
       </div>
+      )}
 
       {/* Main Navigation Bar */}
       <div className="w-11/12 xl:w-10/12 max-w-[1500px] mx-auto  py-3 flex items-center justify-between">
@@ -73,6 +82,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation Links */}
+        {!hideMenu && (
         <nav className="hidden lg:flex items-center gap-8">
           {mainNavLinks.map((link) => (
             <Link
@@ -80,26 +90,27 @@ export default function Header() {
               to={link.to}
               className={`text-xs font-bold tracking-widest hover:text-white relative py-2 transition-colors ${
                 location.pathname === link.to 
-                  ? 'text-gold after:w-full' 
-                  : 'text-white/80 after:w-0'
+                  ? 'text-white after:w-full' 
+                  : 'text-white/70 after:w-0'
               } after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-gold hover:after:w-full after:transition-all after:duration-300`}
             >
               {link.label}
             </Link>
           ))}
         </nav>
+        )}
        </div>
 
         {/* Right Actions: Search + Enroll Now */}
         <div className="hidden lg:flex items-center gap-6">
         
           
-          <Link
-            to="/enroll"
-            className="inline-flex items-center justify-center bg-gold hover:bg-gold-hover text-white font-bold text-xs tracking-widest uppercase px-7 py-3 rounded-full hover:scale-105 active:scale-95 transition-all duration-300 shadow-md shadow-gold/20"
+          <a
+            href="/scholarship#contact-form"
+            className="inline-flex items-center justify-center bg-secondary hover:bg-blue-700 text-white font-bold text-xs tracking-widest uppercase px-7 py-3 rounded-full hover:scale-105 active:scale-95 transition-all duration-300 shadow-md shadow-secondary/20"
           >
             ENROLL NOW
-          </Link>
+          </a>
         </div>
 
         {/* Mobile Action Controls */}

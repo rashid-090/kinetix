@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import Marquee from "react-fast-marquee";
-import Logo from '../assets/kinetix-logo-whitefull.png';
+import Logo from '../assets/logo2.webp';
 
 // Resolve CJS/ESM double default wrapping issue (common in some bundler environments)
 const getMarqueeComponent = (mod) => {
@@ -14,7 +14,7 @@ const getMarqueeComponent = (mod) => {
   return mod;
 };
 
-const SafeMarquee = getMarqueeComponent(Marquee);
+
 
 // Custom Lucide-styled social icons (since brand icons were removed in Lucide v1.x)
 function Facebook({ className }) {
@@ -99,6 +99,17 @@ function Youtube({ className }) {
 }
 
 export default function Footer() {
+
+  const SafeMarquee = getMarqueeComponent(Marquee);
+
+ const location = useLocation();
+
+   const hideMenuRoutes = [
+    "/scholarship",
+  ];
+
+
+  const hideMenu = hideMenuRoutes.includes(location.pathname);
   const socialLinks = [
     {
       icon: <Facebook className="w-4 h-4" />,
@@ -135,67 +146,53 @@ export default function Footer() {
           </div>
 
           {/* Quick Links Column */}
+           {!hideMenu && (
           <div className="flex flex-col gap-3 max-w-xl lg:text-right">
             <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
               QUICK LINKS
             </span>
             <div className="flex flex-wrap lg:justify-end items-center gap-x-3 gap-y-2 text-sm font-medium">
-              <Link to="#" className="hover:text-gold transition-colors">
-                About Us
+              <Link to="/" className="hover:text-gold transition-colors">
+               Home
               </Link>
    
-              <span className="text-white/20 select-none">|</span>
-              <Link
-                to="#"
-                className="hover:text-gold transition-colors"
-              >
-                Life At Kinetix
+             <span className="text-white/20 select-none">|</span>
+              <Link to="/scholarship" className="hover:text-gold transition-colors">
+               Scholarship
               </Link>
-            </div>
-            <div className="flex flex-wrap lg:justify-end items-center gap-x-3 gap-y-2 text-sm font-medium">
-              <Link
-                to="#"
-                className="hover:text-gold transition-colors"
-              >
-                Outcomes
-              </Link>
-              <span className="text-white/20 select-none">|</span>
-              <Link to="#" className="hover:text-gold transition-colors">
-                Campus
-              </Link>
-              <span className="text-white/20 select-none">|</span>
-              <Link to="#" className="hover:text-gold transition-colors">
-                Careers
-              </Link>
-              <span className="text-white/20 select-none">|</span>
-              <Link
-                to="#"
-                className="hover:text-gold transition-colors"
-              >
-                For Corporates
-              </Link>
-              <span className="text-white/20 select-none">|</span>
-              <Link to="#" className="hover:text-gold transition-colors">
-                Events
-              </Link>
+   
+             
             </div>
           </div>
+           )}
         </div>
 
         {/* Divider Line */}
         <hr className="border-white/10" />
 
         {/* Mid Section: Grid of Addresses / Contacts */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pt-12 pb-8 text-sm">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pt-12 pb-8 text-sm">
           {/* Address Column */}
           <div className="flex flex-col gap-3">
             <span className="text-[11px] font-extrabold uppercase tracking-[0.15em] text-white/50">
-              ADDRESS
+              CAMPUS ADDRESS
             </span>
             <p className="text-white/70 leading-relaxed font-light">
               Kinetix School, Markaz Knowledge
               <br />
               City, Calicut, Kerala, India – 673 580
+            </p>
+          </div>
+
+          {/* Administrative Office Column */}
+          <div className="flex flex-col gap-3">
+            <span className="text-[11px] font-extrabold uppercase tracking-[0.15em] text-white/50">
+              ADMINISTRATIVE OFFICE
+            </span>
+            <p className="text-white/70 leading-relaxed font-light">
+              HOUSE OF G-TEC, Kallai Road,
+              <br />
+              Kozhikode, Kerala, 673002
             </p>
           </div>
 
