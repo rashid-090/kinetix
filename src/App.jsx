@@ -5,6 +5,7 @@ import "./App.css";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import LandingPage from "./pages/LandingPage";
+import LaunchEvent from "./pages/LaunchEvent";
 
 function ScrollRestoration() {
   const { pathname } = useLocation();
@@ -38,6 +39,7 @@ function App() {
           <Route path="/" element={<Layout />}>
             <Route index element={<LandingPage />} />
             <Route path="/scholarship" element={<LandingPage />} />
+            <Route path="/launch-event" element={<LaunchEvent />} />
           </Route>
         </Routes>
       </div>

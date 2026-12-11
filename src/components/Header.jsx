@@ -8,6 +8,7 @@ export default function Header() {
 
    const hideMenuRoutes = [
     "/scholarship",
+    "/launch-event"
   ];
 
 
