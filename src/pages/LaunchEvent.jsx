@@ -1056,11 +1056,7 @@ export default function LaunchEvent() {
           "radial-gradient(ellipse 50% 55% at 50% 50%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0) 100%), radial-gradient(ellipse farthest-corner at 50% 50%, rgba(1,74,173,0) 0%, rgba(1,74,173,0) 30%, rgba(1,74,173,0.06) 55%, rgba(1,74,173,0.13) 80%, rgba(1,74,173,0.20) 100%), #FBFBFF",
       }}
     >
-      {/* Subtle dark top backdrop so the fixed white site header stays legible */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 inset-x-0 h-28 lg:h-36 bg-gradient-to-b from-[#0a191f]/90 via-[#0a191f]/70 to-transparent z-20"
-      />
+
 
       {/* Animated world map on aligned dot grid */}
       <canvas

@@ -104,12 +104,18 @@ export default function Footer() {
 
  const location = useLocation();
 
+    const hideMenuFullRoutes = [
+    "/launch-event"
+  ];
+
    const hideMenuRoutes = [
     "/scholarship",
   ];
 
 
   const hideMenu = hideMenuRoutes.includes(location.pathname);
+    const hideMenuFull = hideMenuFullRoutes.includes(location.pathname);
+
   const socialLinks = [
     {
       icon: <Facebook className="w-4 h-4" />,
@@ -134,6 +140,8 @@ export default function Footer() {
   ];
 
   return (
+    <>
+     {!hideMenuFull && (
     <footer className="bg-secondary text-white/90 border-t border-white/5 relative overflow-hidden z-10 pt-10 pb-8">
       <div className="w-11/12 xl:w-10/12 max-w-[1500px] mx-auto">
         {/* Top Footer Section: Logo & Quick Links */}
@@ -289,5 +297,7 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+     )}
+    </>
   );
 }

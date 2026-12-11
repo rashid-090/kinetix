@@ -8,11 +8,15 @@ export default function Header() {
 
    const hideMenuRoutes = [
     "/scholarship",
+  ];
+
+   const hideMenuFullRoutes = [
     "/launch-event"
   ];
 
 
   const hideMenu = hideMenuRoutes.includes(location.pathname);
+  const hideMenuFull = hideMenuFullRoutes.includes(location.pathname);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -41,6 +45,8 @@ export default function Header() {
   ];
 
   return (
+    <>
+     {!hideMenuFull && (
     <header 
       className={`fixed top-0 left-1/2 -translate-x-1/2 w-full  z-50 transition-all duration-300 ${
         isScrolled 
@@ -219,5 +225,7 @@ export default function Header() {
         </div>
       </div>
     </header>
+        )}
+    </>
   );
 }
